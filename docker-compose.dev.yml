@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  pumpsgg:
+    build: .
+    container_name: pumpsgg-dev
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: ${DATABASE_URL}
+      SESSION_SECRET: dev-secret-key-minimum-32-characters-long
+      PUBLIC_SITE_URL: http://localhost:5173
+      ADMIN_EMAIL: admin@pumps.gg
+      PHOTO_UPLOAD_MAX_SIZE: 5242880
+      PHOTO_STORAGE_PATH: /app/uploads/pump-photos
+      PHOTO_STORAGE_PATH_STATIONS: /app/uploads/station-photos
+    ports:
+      - "5173:5173"
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - pump_photo_storage:/app/uploads/pump-photos
+      - station_photo_storage:/app/uploads/station-photos
+    networks:
+      - pumpsgg-dev
+
+volumes:
+  pump_photo_storage:
+  station_photo_storage:
+
+networks:
+  pumpsgg-dev:

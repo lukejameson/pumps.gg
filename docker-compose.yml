@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  pumpsgg:
+    build: .
+    container_name: pumpsgg
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      SESSION_SECRET: ${SESSION_SECRET}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      PHOTO_UPLOAD_MAX_SIZE: 5242880
+      PHOTO_STORAGE_PATH: /app/uploads/pump-photos
+      PHOTO_STORAGE_PATH_STATIONS: /app/uploads/station-photos
+    ports:
+      - "3000:3000"
+    volumes:
+      - pump_photo_storage:/app/uploads/pump-photos
+      - station_photo_storage:/app/uploads/station-photos
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pumpsgg.rule=Host(`pumps.gg`)"
+      - "traefik.http.services.pumpsgg.loadbalancer.server.port=3000"
+
+  ocr-service:
+    build: ./services/ocr-service
+    container_name: pumpsgg-ocr
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      STORAGE_PATH: /data/ocr-images
+      AUTO_IMPORT_THRESHOLD: 75
+      PORT: 3001
+    ports:
+      - "3001:3001"
+    volumes:
+      - ocr_image_storage:/data/ocr-images
+    networks:
+      - web
+
+volumes:
+  pump_photo_storage:
+  station_photo_storage:
+  ocr_image_storage:
+
+networks:
+  web:
+    external: true
