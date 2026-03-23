@@ -7,7 +7,7 @@ services:
       dockerfile: Dockerfile
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.placeholder.rule=Host(`routes.gg`)"
+      - "traefik.http.routers.placeholder.rule=Host(`pumps.gg`)"
       - "traefik.http.routers.placeholder.entrypoints=websecure"
       - "traefik.http.routers.placeholder.tls.certresolver=letsencrypt"
       - "traefik.http.services.placeholder.loadbalancer.server.port=80"
