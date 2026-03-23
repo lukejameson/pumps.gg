@@ -1,16 +1,16 @@
 version: '3.8'
 
 services:
-  placeholder:
+  pumpsgg-placeholder:
     build:
       context: .
       dockerfile: Dockerfile
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.placeholder.rule=Host(`pumps.gg`)"
-      - "traefik.http.routers.placeholder.entrypoints=websecure"
-      - "traefik.http.routers.placeholder.tls.certresolver=letsencrypt"
-      - "traefik.http.services.placeholder.loadbalancer.server.port=80"
+      - "traefik.http.routers.pumpsgg-placeholder.rule=Host(`pumps.gg`)"
+      - "traefik.http.routers.pumpsgg-placeholder.entrypoints=websecure"
+      - "traefik.http.routers.pumpsgg-placeholder.tls.certresolver=letsencrypt"
+      - "traefik.http.services.pumpsgg-placeholder.loadbalancer.server.port=80"
     networks:
       - web
     restart: unless-stopped
